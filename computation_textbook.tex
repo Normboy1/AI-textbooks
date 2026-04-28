@@ -1,0 +1,158 @@
+\documentclass[11pt]{book}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usepackage{hyperref}
+\usepackage{enumitem}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{verbatim}
+\usepackage[backend=biber,style=alphabetic]{biblatex}
+\addbibresource{references.bib}
+\usetikzlibrary{arrows.meta,positioning,calc}
+
+\title{Computation: Complete Theory, Systems, AI, Ethics, and Futures}
+\author{AI Textbook Project}
+\date{\today}
+
+\begin{document}
+\maketitle
+\tableofcontents
+
+\chapter*{Scope and Learning Goals}
+\addcontentsline{toc}{chapter}{Scope and Learning Goals}
+This book covers the full stack: computability, complexity, algorithms, systems, AI, security, governance, and futures
+with canonical references \cite{turing1936,shannon1948,cormen2022,sipser2012,tanenbaum2014,russell2021}.
+
+\part{History and Foundations}
+\chapter{From Logic to Modern Infrastructure}
+\section*{Learning Objectives}
+\addcontentsline{toc}{section}{Learning Objectives}
+\begin{itemize}[leftmargin=*]
+  \item Explain the shift from formal logic to programmable machines.
+  \item Relate theory milestones to modern internet and AI infrastructure.
+\end{itemize}
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[node distance=1.4cm, >=Stealth]
+\node (t) [draw, rounded corners] {Computability};
+\node (a) [draw, rounded corners, right=of t] {Algorithms};
+\node (s) [draw, rounded corners, right=of a] {Systems};
+\node (i) [draw, rounded corners, right=of s] {AI Era};
+\draw[->] (t)--(a); \draw[->](a)--(s); \draw[->](s)--(i);
+\end{tikzpicture}
+\caption{Computation paradigm progression.}
+\end{figure}
+
+\chapter{Computability and Complexity}
+\section*{Learning Objectives}
+\addcontentsline{toc}{section}{Learning Objectives}
+\begin{itemize}[leftmargin=*]
+  \item Use reductions to classify undecidable and hard problems.
+  \item Interpret practical impact of complexity classes.
+\end{itemize}
+
+\section{Core Relation}
+\[
+\mathrm{P} \subseteq \mathrm{NP} \subseteq \mathrm{PSPACE} \subseteq \mathrm{EXPTIME}.
+\]
+
+\section{Worked Example: SAT Reduction Idea}
+To show NP-hardness, map an instance of 3-SAT to a target decision problem such that satisfiability
+is preserved under polynomial-time transformation.
+
+\chapter{Information, Coding, and Data}
+Entropy and coding theorems ground compression and communication limits \cite{shannon1948}.
+
+\part{Algorithms and Systems}
+\chapter{Algorithm Design and Analysis}
+\section*{Learning Objectives}
+\addcontentsline{toc}{section}{Learning Objectives}
+\begin{itemize}[leftmargin=*]
+  \item Apply dynamic programming and graph algorithms to real problems.
+  \item Analyze asymptotic and empirical runtime tradeoffs.
+\end{itemize}
+
+\section{Worked Example: Dynamic Programming (Fibonacci)}
+\begin{verbatim}
+for i in 2..n:
+  dp[i] = dp[i-1] + dp[i-2]
+\end{verbatim}
+This converts exponential recursion to linear time.
+
+\chapter{Programming Languages and Compilers}
+Syntax, semantics, type systems, optimization passes, and IR design bridge code to hardware.
+
+\chapter{Operating Systems, Networks, and Distributed Systems}
+Scheduling, memory, consensus, fault tolerance, and observability are central for robust services.
+
+\section{Worked Example: Consensus Safety Intuition}
+In quorum-based protocols, intersection between majorities prevents two conflicting committed values.
+
+\part{AI, Security, and Human-Centered Computing}
+\chapter{Machine Learning and AI}
+\section*{Learning Objectives}
+\addcontentsline{toc}{section}{Learning Objectives}
+\begin{itemize}[leftmargin=*]
+  \item Distinguish supervised, unsupervised, and reinforcement learning.
+  \item Evaluate models using calibration, robustness, and fairness metrics.
+\end{itemize}
+
+\section{Worked Example: Precision and Recall}
+For binary classification with TP, FP, FN:
+\[
+\mathrm{Precision}=\frac{TP}{TP+FP},\qquad
+\mathrm{Recall}=\frac{TP}{TP+FN}.
+\]
+
+\chapter{Security and Safety Engineering}
+Threat modeling, cryptographic primitives, formal verification, and incident response define secure-by-design workflows.
+
+\chapter{HCI, Accessibility, and Social Impact}
+Usability, inclusion, and participatory design determine whether technical systems deliver real human value.
+
+\part{Ethics, Governance, and Future Directions}
+\chapter{Ethics and Governance}
+Key themes: privacy, surveillance, fairness, labor shifts, environmental footprint, and accountability standards
+(e.g., risk-management frameworks \cite{nistai2023}).
+
+\chapter{What Is Next}
+\section{Near-Term}
+Agentic AI with verifiable tool traces, privacy-preserving ML, and post-quantum migration.
+
+\section{Long-Term}
+Neurosymbolic systems, mature quantum-classical workflows, and formal safety pipelines for autonomous infrastructure.
+
+\chapter{Exercises and Projects}
+\begin{enumerate}[leftmargin=*]
+  \item Prove NP-completeness of a selected graph problem via reduction.
+  \item Implement and benchmark two lock-free queue variants.
+  \item Write an AI deployment governance memo with concrete monitoring metrics.
+\end{enumerate}
+
+\chapter*{Glossary}
+\addcontentsline{toc}{chapter}{Glossary}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.30\textwidth} p{0.64\textwidth}}
+Reduction & Transformation preserving yes/no structure between problems. \\
+Consensus & Agreement protocol among distributed nodes despite faults. \\
+Generalization & Model performance on unseen data. \\
+Threat Model & Explicit assumptions about adversaries, assets, and attack surfaces. \\
+Post-Quantum Cryptography & Cryptographic schemes designed to resist quantum attacks. \\
+\end{longtable}
+
+\chapter*{Roadmap of Computational Fields}
+\addcontentsline{toc}{chapter}{Roadmap of Computational Fields}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.30\textwidth} p{0.64\textwidth}}
+Theory & Automata, computability, complexity, formal languages, logic. \\
+Algorithms & Graph, randomized, online, approximation, optimization. \\
+Systems & OS, distributed systems, cloud platforms, networking, storage. \\
+Software & PL, compilers, testing, formal methods, reliability engineering. \\
+AI/Data & Statistical learning, deep learning, RL, generative models, evaluation. \\
+Security/Governance & Cryptography, secure systems, policy, compliance, risk management. \\
+Future & Quantum computing, neurosymbolic AI, sustainable computing, trustworthy autonomy. \\
+\end{longtable}
+
+\printbibliography
+\end{document}

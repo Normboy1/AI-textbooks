@@ -1,0 +1,163 @@
+\documentclass[11pt]{book}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usepackage{hyperref}
+\usepackage{enumitem}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage[backend=biber,style=alphabetic]{biblatex}
+\addbibresource{references.bib}
+\usetikzlibrary{arrows.meta,positioning,calc,shapes.geometric}
+
+\newtheorem{theorem}{Theorem}[chapter]
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+
+\title{Foundations, Methods, Applications, and Futures of Mathematics}
+\author{AI Textbook Project}
+\date{\today}
+
+\begin{document}
+\maketitle
+\tableofcontents
+
+\chapter*{Scope and Promise}
+\addcontentsline{toc}{chapter}{Scope and Promise}
+This volume is a broad map of mathematics from ancient origins to AI-assisted formal proof systems.
+For classical sources, see Euclid and modern analysis/algebra references \cite{euclid1956,rudin1976,dummit2004}.
+
+\part{History and Intellectual Evolution}
+\chapter{From Counting to Formal Systems}
+\section*{Learning Objectives}
+\addcontentsline{toc}{section}{Learning Objectives}
+\begin{itemize}[leftmargin=*]
+  \item Explain major historical transitions in mathematical method.
+  \item Connect cultural transmission to modern notation and proof.
+\end{itemize}
+
+\section{Civilizational Origins to Modern Rigor}
+Ancient arithmetic, geometric reasoning, symbolic algebra, and calculus evolved into rigorous modern frameworks.
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[node distance=1.5cm, >=Stealth]
+\node (a) [draw, rounded corners] {Ancient Number};
+\node (b) [draw, rounded corners, right=of a] {Proof Tradition};
+\node (c) [draw, rounded corners, right=of b] {Symbolic Algebra};
+\node (d) [draw, rounded corners, right=of c] {Calculus};
+\node (e) [draw, rounded corners, below=of c] {Formal Rigor};
+\draw[->] (a)--(b); \draw[->](b)--(c); \draw[->](c)--(d); \draw[->](c)--(e);
+\end{tikzpicture}
+\caption{Milestones in mathematical development.}
+\end{figure}
+
+\part{Foundations and Core Methods}
+\chapter{Logic, Sets, and Proof}
+\section*{Learning Objectives}
+\addcontentsline{toc}{section}{Learning Objectives}
+\begin{itemize}[leftmargin=*]
+  \item Use proof strategies (direct, contradiction, induction).
+  \item Distinguish syntax, semantics, and model-theoretic validity.
+\end{itemize}
+
+\section{Core Concepts}
+Set-theoretic foundations and proof systems make mathematics cumulative and verifiable.
+
+\begin{definition}
+A theorem is \emph{formally provable} if it is derivable from axioms by valid inference rules.
+\end{definition}
+
+\begin{theorem}[Parity]
+If $a$ and $b$ are even integers, then $a+b$ is even.
+\end{theorem}
+\begin{proof}
+Write $a=2m$ and $b=2n$. Then $a+b=2(m+n)$, hence even.
+\end{proof}
+
+\section{Worked Example: Induction}
+Claim: $1+2+\cdots+n=\frac{n(n+1)}{2}$. Base case $n=1$ holds; induction step follows by adding $(k+1)$.
+
+\chapter{Algebra, Analysis, and Geometry}
+\section*{Learning Objectives}
+\addcontentsline{toc}{section}{Learning Objectives}
+\begin{itemize}[leftmargin=*]
+  \item Explain structures in linear and abstract algebra.
+  \item Apply analytic tools to continuity and integration.
+  \item Relate geometric and topological invariants.
+\end{itemize}
+
+\section{Algebraic Structures}
+Groups, rings, and fields organize symmetry and arithmetic \cite{dummit2004}.
+
+\section{Analysis}
+Differentiation and integration are formalized in real analysis \cite{rudin1976}.
+
+\begin{theorem}[Fundamental Theorem of Calculus]
+If $F(x)=\int_a^x f(t)\,dt$ for continuous $f$, then $F'(x)=f(x)$.
+\end{theorem}
+
+\section{Worked Example: Convex Optimization}
+Minimize $f(x)=x^2-4x+7$. Since $f'(x)=2x-4$, optimum is at $x=2$ with $f(2)=3$.
+This single-variable example extends to convex programming foundations \cite{boyd2004}.
+
+\chapter{Probability, Statistics, and Computation}
+\section*{Learning Objectives}
+\addcontentsline{toc}{section}{Learning Objectives}
+\begin{itemize}[leftmargin=*]
+  \item Compute expectation/variance and interpret uncertainty.
+  \item Contrast frequentist and Bayesian inference.
+\end{itemize}
+
+\section{Worked Example: Bayes Rule}
+If disease prevalence is $1\%$, test sensitivity is $99\%$, and false positive rate is $5\%$,
+then posterior probability after a positive test is:
+\[
+\frac{0.99\cdot 0.01}{0.99\cdot 0.01 + 0.05\cdot 0.99} \approx 0.167.
+\]
+
+\part{Applications, Ethics, and Future Directions}
+\chapter{Applications}
+Mathematics underlies physics, engineering, AI, economics, and policy design.
+
+\chapter{Ethics and Governance}
+Model uncertainty, fairness constraints, and dual-use risk require transparent communication and auditability.
+
+\chapter{What Is Next}
+\section{Near-Term}
+AI-assisted theorem proving, formal verification of proofs, and causal modeling for policy.
+
+\section{Long-Term}
+Hybrid symbolic-neural mathematics assistants and machine-checked global theorem repositories.
+
+\chapter{Exercises and Projects}
+\begin{enumerate}[leftmargin=*]
+  \item Prove that the product of two odd integers is odd.
+  \item Implement gradient descent for a convex quadratic and analyze convergence.
+  \item Compare two fairness criteria on a synthetic classifier.
+\end{enumerate}
+
+\chapter*{Glossary}
+\addcontentsline{toc}{chapter}{Glossary}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.28\textwidth} p{0.66\textwidth}}
+Axiom & Foundational assumption accepted without proof inside a formal system. \\
+Group & Set with associative binary operation, identity, and inverses. \\
+Compactness & Property generalizing closed-and-bounded behavior in topological spaces. \\
+Convexity & Geometric property enabling strong optimization guarantees. \\
+Posterior & Updated probability after observing data. \\
+\end{longtable}
+
+\chapter*{Roadmap of Mathematical Fields}
+\addcontentsline{toc}{chapter}{Roadmap of Mathematical Fields}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.30\textwidth} p{0.64\textwidth}}
+Foundations & Logic, set theory, category theory, model theory, proof theory. \\
+Algebra & Linear and abstract algebra, representation theory, homological methods. \\
+Analysis & Real/complex/functional analysis, PDE, harmonic analysis. \\
+Geometry/Topology & Differential and algebraic geometry, topology, geometric analysis. \\
+Applied/Computational & Optimization, scientific computing, control, uncertainty quantification. \\
+Future & Formalized mathematics, theorem-proving AI, computational discovery. \\
+\end{longtable}
+
+\printbibliography
+\end{document}

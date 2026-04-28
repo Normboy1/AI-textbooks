@@ -1,0 +1,156 @@
+\documentclass[11pt]{book}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usepackage{hyperref}
+\usepackage{enumitem}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage[backend=biber,style=alphabetic]{biblatex}
+\addbibresource{references.bib}
+\usetikzlibrary{arrows.meta,positioning,calc}
+
+\title{Physics: Complete Foundations, Methods, Applications, Ethics, and Futures}
+\author{AI Textbook Project}
+\date{\today}
+
+\begin{document}
+\maketitle
+\tableofcontents
+
+\chapter*{Scope and Structure}
+\addcontentsline{toc}{chapter}{Scope and Structure}
+This textbook spans mechanics, fields, thermodynamics, relativity, quantum theory, and frontier physics.
+Core references include \cite{feynman1964,goldstein2002,griffiths2017,sakurai2017,peskin1995}.
+
+\part{History}
+\chapter{From Natural Philosophy to Precision Science}
+\section*{Learning Objectives}
+\addcontentsline{toc}{section}{Learning Objectives}
+\begin{itemize}[leftmargin=*]
+  \item Describe major paradigm shifts from Newton to quantum field theory.
+  \item Relate theory-building to experimental measurement advances.
+\end{itemize}
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[node distance=1.5cm, >=Stealth]
+\node (m) [draw, rounded corners] {Mechanics};
+\node (e) [draw, rounded corners, right=of m] {EM \& Thermo};
+\node (r) [draw, rounded corners, right=of e] {Relativity};
+\node (q) [draw, rounded corners, right=of r] {Quantum};
+\draw[->] (m)--(e); \draw[->](e)--(r); \draw[->](r)--(q);
+\end{tikzpicture}
+\caption{Canonical progression of core physical paradigms.}
+\end{figure}
+
+\part{Core Theories and Worked Methods}
+\chapter{Classical Mechanics}
+\section*{Learning Objectives}
+\addcontentsline{toc}{section}{Learning Objectives}
+\begin{itemize}[leftmargin=*]
+  \item Derive Euler--Lagrange equations from stationary action.
+  \item Move between Newtonian, Lagrangian, and Hamiltonian forms.
+\end{itemize}
+
+\section{Key Equations}
+\[
+L=T-V,\quad \frac{d}{dt}\frac{\partial L}{\partial \dot q_i} - \frac{\partial L}{\partial q_i}=0,
+\quad H=\sum_i p_i\dot q_i-L.
+\]
+
+\section{Worked Example: Simple Harmonic Oscillator}
+For $L=\frac{1}{2}m\dot x^2-\frac{1}{2}kx^2$, Euler--Lagrange gives
+$m\ddot x + kx=0$, with solution $x(t)=A\cos(\omega t+\phi)$ and $\omega=\sqrt{k/m}$.
+
+\chapter{Electromagnetism and Thermodynamics}
+\section*{Learning Objectives}
+\addcontentsline{toc}{section}{Learning Objectives}
+\begin{itemize}[leftmargin=*]
+  \item Interpret Maxwell equations as local conservation/field laws.
+  \item Connect statistical ensembles to thermodynamic observables.
+\end{itemize}
+
+\section{Worked Example: RC Circuit}
+For charging capacitor $C$ through resistor $R$ with source $V_0$:
+\[
+V_C(t)=V_0\left(1-e^{-t/RC}\right), \quad I(t)=\frac{V_0}{R}e^{-t/RC}.
+\]
+
+\section{Worked Example: Two-Level System Partition Function}
+If energies are $0$ and $\epsilon$, then
+\[
+Z=1+e^{-\beta\epsilon},\quad \langle E\rangle=\frac{\epsilon e^{-\beta\epsilon}}{1+e^{-\beta\epsilon}}.
+\]
+This connects microscopic energy levels to temperature-dependent macroscopic behavior \cite{pathria2011}.
+
+\chapter{Relativity and Quantum Theory}
+\section*{Learning Objectives}
+\addcontentsline{toc}{section}{Learning Objectives}
+\begin{itemize}[leftmargin=*]
+  \item Use Lorentz invariance and spacetime intervals.
+  \item Solve foundational quantum systems and interpret observables.
+\end{itemize}
+
+\section{Relativity Core}
+Einstein field equation:
+\[
+G_{\mu\nu}=\frac{8\pi G}{c^4}T_{\mu\nu}.
+\]
+
+\section{Worked Example: Infinite Potential Well}
+For $0<x<L$, stationary states are
+\[
+\psi_n(x)=\sqrt{\frac{2}{L}}\sin\left(\frac{n\pi x}{L}\right),
+\quad E_n=\frac{n^2\pi^2\hbar^2}{2mL^2}.
+\]
+
+\chapter{Quantum Field Theory and Frontier Methods}
+Gauge fields, renormalization, effective theory, lattice simulation, and high-energy experiment analysis
+frame modern particle and condensed-matter frontiers.
+
+\part{Applications, Ethics, and Future}
+\chapter{Applications}
+Physics powers semiconductors, imaging, photonics, geophysics, climate models, and energy systems.
+
+\chapter{Ethics and Governance}
+Dual-use risk (weapons), energy justice, research safety, and public communication are core scientific responsibilities.
+
+\chapter{What Is Next}
+\section{Near-Term}
+Precision cosmology, quantum sensing, fusion engineering, and Standard Model anomaly tests.
+
+\section{Long-Term}
+Quantum gravity, emergent spacetime, and AI-guided autonomous experiment design.
+
+\chapter{Exercises and Projects}
+\begin{enumerate}[leftmargin=*]
+  \item Derive Kepler-like radial equations from an effective central potential.
+  \item Simulate a 2D Ising model and estimate critical temperature.
+  \item Compare ethical risk profiles of fusion vs fission rollout scenarios.
+\end{enumerate}
+
+\chapter*{Glossary}
+\addcontentsline{toc}{chapter}{Glossary}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.30\textwidth} p{0.64\textwidth}}
+Lagrangian & Function $L=T-V$ used in action-based dynamics. \\
+Gauge Symmetry & Redundancy transformation leaving physical observables invariant. \\
+Entropy & State-function measuring multiplicity/disorder and thermodynamic irreversibility. \\
+Wavefunction & Complex amplitude field encoding quantum state probabilities. \\
+Renormalization & Procedure for connecting physical predictions across energy scales. \\
+\end{longtable}
+
+\chapter*{Roadmap of Physics Fields}
+\addcontentsline{toc}{chapter}{Roadmap of Physics Fields}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.30\textwidth} p{0.64\textwidth}}
+Classical Physics & Mechanics, fluids, elasticity, classical optics. \\
+Electromagnetism & Maxwell theory, waves, photonics, quantum optics interfaces. \\
+Thermal/Statistical & Thermodynamics, kinetic theory, phase transitions, nonequilibrium. \\
+Relativity/Gravity & Special and general relativity, black holes, gravitational waves. \\
+Quantum/QFT & Quantum mechanics, particle physics, field theory, many-body systems. \\
+Applied/Future & Plasma, medical physics, climate physics, fusion, quantum technologies. \\
+\end{longtable}
+
+\printbibliography
+\end{document}
